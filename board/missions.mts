@@ -470,9 +470,17 @@ export function validProfile(channel: string, profile: string): boolean {
 
 const normalize = (s: string) => s.trim().replace(/\s+/g, " ").toLowerCase();
 
+type Evidence = { source: string; draft: string; disclosure: string; profile: string };
+
+export function unchanged(previous: Evidence, next: Evidence) {
+  return (Object.keys(previous) as (keyof Evidence)[]).every(
+    (field) => previous[field].trim() === next[field].trim(),
+  );
+}
+
 export function validateEvidence(
   m: Mission,
-  input: { source: string; draft: string; disclosure: string; profile: string },
+  input: Evidence,
   saveDraft = false,
 ): string[] {
   const errors: string[] = [];
