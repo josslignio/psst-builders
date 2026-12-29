@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { slugs } from "./domain.mts";
-import { missions, validProfile, validateEvidence } from "./missions.mts";
+import { missions, validProfile, validateEvidence, unchanged } from "./missions.mts";
 
 const profiles = {
   Medium: "https://medium.com/@demo_writer",
@@ -169,3 +169,10 @@ test("A partial draft can wait for the profile and disclosure, but still needs s
 });
 
 test("Public profile host matching is case insensitive",()=>assert.ok(validProfile("Medium","https://Medium.com/@testuser")));
+
+test("Revision comparison ignores padding and checks every previous submission", () => {
+  const revised = { ...evidence, draft: evidence.draft + " Explain the sample." };
+  const history = [evidence, revised];
+  assert.ok(history.some((p) => unchanged(p, { ...evidence, draft: " " + evidence.draft })));
+  assert.ok(!history.some((p) => unchanged(p, { ...revised, draft: revised.draft + " Context." })));
+});

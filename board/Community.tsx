@@ -20,6 +20,7 @@ import {
   containsSecret,
   missions,
   validProfile,
+  unchanged,
   validateEvidence,
   type Mission,
 } from "./missions.mts";
@@ -82,14 +83,15 @@ const storage = "psst:builders:community:v1";
 const initial: Data = { profiles: {}, events: [] };
 
 function load() {
+  let raw: string | null = null;
   try {
-    const raw = localStorage.getItem(storage);
+    raw = localStorage.getItem(storage);
     const data = raw ? schema.parse(JSON.parse(raw)) : initial;
     return { data, raw, warning: "" };
   } catch {
     return {
       data: initial,
-      raw: null,
+      raw,
       warning: "Saved data unavailable. Changes stay in memory until you leave this view.",
     };
   }
@@ -206,11 +208,9 @@ function Detail({
       disclosure: input.disclosure.trim(),
     };
     const problems = validateEvidence(m, fields, saveDraft);
-    const previous = history.findLast((e) => e.stage === "In review")?.proof;
     if (
       !saveDraft &&
-      previous &&
-      Object.entries(previous).every(([key, value]) => fields[key as keyof typeof fields] === value)
+      history.some((e) => e.stage === "In review" && e.proof && unchanged(e.proof, fields))
     )
       problems.push("Update the evidence to address the requested changes.");
     if (!saveDraft && !complete) problems.push("Confirm each acceptance criterion.");
@@ -473,13 +473,23 @@ export function Community({ role, view }: { role: Role; view: View; openPanel?: 
   function save(next: Data) {
     try {
       const serialized = next === initial ? null : JSON.stringify(next);
+      if (raw !== localStorage.getItem(storage)) throw Error();
       if (serialized === null) localStorage.removeItem(storage);
       else {
-        if (warning || raw !== localStorage.getItem(storage)) throw Error();
+        if (warning) throw Error();
         localStorage.setItem(storage, serialized);
       }
       set({ data: next, raw: serialized, warning: "" });
     } catch {
+      if (next === initial) {
+        set({
+          data,
+          raw,
+          warning:
+            "No data cleared. The saved copy changed or is unavailable. Reload before clearing it.",
+        });
+        return;
+      }
       set({
         data: next,
         raw,
