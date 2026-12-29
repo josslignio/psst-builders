@@ -1,0 +1,52 @@
+name: Extension checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  issues: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      # GitHub checks out a PR merge commit. Its first parent holds the accepted tests.
+      # This check assists review. The owner inspects workflow changes before approving a run.
+      - name: Check a fork submission against the base
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        shell: bash
+        run: |
+          changes=$(git diff --no-renames --name-status HEAD^1 HEAD)
+          quest=$(printf '%s\n' "$changes" | sed -nE 's/^A[[:space:]]modules\/([a-z]+)\.mts$/\1/p')
+          [[ "$quest" =~ ^[a-z]+$ ]] || { echo "Expected one new quest module"; exit 1; }
+          test -f "quests/$quest.md" && test -f "acceptance/$quest.mjs" || exit 1
+          expected=$(printf 'A\tmodules/%s.mts' "$quest")
+          if [[ -f "tests/$quest.test.mjs" ]]; then
+            expected+=$(printf '\nA\ttests/%s.test.mjs' "$quest")
+            test ! -L "tests/$quest.test.mjs" || exit 1
+          fi
+          [[ "$changes" == "$expected" ]] || { echo "Only the module and its own tests may change"; exit 1; }
+          test -f "modules/$quest.mts" && test ! -L "modules/$quest.mts" || exit 1
+          echo "QUEST=$quest" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify open issue, assignment and contract before running a fork
+        if: env.QUEST != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git show HEAD^1:board/contract.mts > "$RUNNER_TEMP/contract.mts"
+          node "$RUNNER_TEMP/contract.mts"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the assigned suite separately
+        if: env.QUEST != ''
+        run: node --test "acceptance/$QUEST.mjs"
+      - run: npm run check

@@ -1,0 +1,71 @@
+{
+  "object": "list",
+  "has_more": true,
+  "data": [
+    {
+      "object": "action",
+      "id": "00000000-0000-4000-8000-000000000000",
+      "title": "Demo 0",
+      "goal": "own_pages",
+      "priority": "P1",
+      "rank": 1,
+      "status": "planned",
+      "executor": "agent",
+      "supersededBy": null,
+      "createdAt": "2026-10-01T00:00:00Z",
+      "updatedAt": "2026-10-04T00:00:00Z"
+    },
+    {
+      "object": "action",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "title": "Demo 1",
+      "goal": "own_pages",
+      "priority": "P1",
+      "rank": 2,
+      "status": "in_progress",
+      "executor": "agent",
+      "supersededBy": null,
+      "createdAt": "2026-10-01T00:00:00Z",
+      "updatedAt": "2026-10-04T00:00:00Z"
+    },
+    {
+      "object": "action",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "title": "Demo 2",
+      "goal": "own_pages",
+      "priority": "P1",
+      "rank": 3,
+      "status": "done",
+      "executor": "agent",
+      "supersededBy": null,
+      "createdAt": "2026-10-01T00:00:00Z",
+      "updatedAt": "2026-10-04T00:00:00Z"
+    },
+    {
+      "object": "action",
+      "id": "00000000-0000-4000-8000-000000000003",
+      "title": "Demo 3",
+      "goal": "own_pages",
+      "priority": "P1",
+      "rank": 4,
+      "status": "planned",
+      "executor": "psst",
+      "supersededBy": null,
+      "createdAt": "2026-10-01T00:00:00Z",
+      "updatedAt": "2026-10-04T00:00:00Z"
+    },
+    {
+      "object": "action",
+      "id": "00000000-0000-4000-8000-000000000004",
+      "title": "Demo 4",
+      "goal": "own_pages",
+      "priority": "P1",
+      "rank": 5,
+      "status": "planned",
+      "executor": "agent",
+      "supersededBy": "00000000-0000-4000-8000-000000000000",
+      "createdAt": "2026-10-01T00:00:00Z",
+      "updatedAt": "2026-10-04T00:00:00Z"
+    }
+  ]
+}

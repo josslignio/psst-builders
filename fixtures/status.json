@@ -1,0 +1,27 @@
+{
+  "contract": "1.2",
+  "site": "site_abcdefghijklmnop",
+  "command": "status",
+  "exit": 0,
+  "domain": "example.org",
+  "mode": "next",
+  "prefix": "/resources",
+  "claimedRootPaths": [],
+  "pages": [
+    {
+      "path": "/resources/demo",
+      "kind": "guide",
+      "title": "Example",
+      "state": "published",
+      "version": "5acaba10c0de",
+      "updatedAt": "2026-10-01T12:00:00Z"
+    }
+  ],
+  "withdrawn": [
+    "/resources/retired"
+  ],
+  "crawlerHits": {
+    "status": "not_available",
+    "reason": "No hit data available."
+  }
+}

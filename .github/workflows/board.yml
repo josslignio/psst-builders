@@ -1,0 +1,58 @@
+name: Builder snapshot
+on:
+  workflow_dispatch:
+  issues:
+    types: [opened, assigned, unassigned, reopened, closed, edited]
+  issue_comment:
+    types: [created, edited]
+  workflow_run:
+    workflows: ["Extension checks"]
+    types: [completed]
+permissions:
+  contents: read
+  issues: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: builder-snapshot
+  cancel-in-progress: false
+jobs:
+  export:
+    # No fork checkout, artifacts, caches, scripts or user event text are consumed.
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false && github.event.repository.name == 'psst-builders' && github.event.repository.fork == false && (github.event_name != 'issue_comment' || github.event.comment.user.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - name: Read the public repository from trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run board:github -- "$GITHUB_REPOSITORY"
+      - name: Package the static board only
+        run: mkdir _site && cp dist/github.html _site/index.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+  publish:
+    needs: export
+    if: github.repository == 'josslignio/psst-builders' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

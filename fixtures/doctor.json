@@ -1,0 +1,24 @@
+{
+  "contract": "1.2",
+  "site": "site_abcdefghijklmnop",
+  "command": "doctor",
+  "exit": 0,
+  "base": "https://example.org",
+  "checks": [
+    {
+      "check": "verify",
+      "status": "passed",
+      "detail": "Domain verified"
+    },
+    {
+      "check": "pages",
+      "status": "information",
+      "detail": "No publication found",
+      "message": {
+        "id": "P41",
+        "code": "nothing_published",
+        "message": "The site has no published pages."
+      }
+    }
+  ]
+}

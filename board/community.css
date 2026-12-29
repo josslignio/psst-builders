@@ -1,0 +1,146 @@
+.community .facets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(144px, 21%) minmax(144px, 21%);
+  gap: 10px;
+}
+.community .facets div {
+  position: relative;
+}
+.community .facets svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.community .facets :is(input, select) {
+  margin: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  height: 44px;
+  min-width: 0;
+}
+.community .facets input[type="text"] {
+  padding-left: 42px;
+}
+.community .filters {
+  margin: 14px 0;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+}
+.community .filters button {
+  gap: 6px;
+  white-space: nowrap;
+}
+.community .filters span {
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.community .local-note {
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.community .mark {
+  color: var(--purple);
+  background: var(--hover);
+}
+.community [data-channel="Reddit"] {
+  color: #a43b16;
+  background: #ffebdd;
+}
+.community [data-channel="Medium"] {
+  color: var(--green);
+  background: var(--mint);
+}
+.community [data-channel="LinkedIn"] {
+  color: #0a5fa2;
+  background: #e2f3ff;
+}
+.community [data-channel="DEV"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+.community [data-channel="YouTube"] {
+  color: #b01d49;
+  background: #ffe4ec;
+}
+.community .foot {
+  gap: 7px;
+}
+.community .foot svg:first-of-type {
+  margin: 0;
+  color: inherit;
+  height: 14px;
+  width: 14px;
+}
+.community .card .split {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.community .card .eyebrow {
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.community fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.community legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+.community dl {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+.community dt {
+  text-transform: capitalize;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.community dd {
+  margin: 3px 0 0;
+  white-space: pre-wrap;
+}
+.community .inside small {
+  color: var(--muted);
+}
+.community .inside label [aria-invalid="true"] {
+  border-color: #d66546;
+}
+.community .inside a {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .community .facets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .community .facets div {
+    grid-column: 1/-1;
+  }
+  .community .filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .community .filters button {
+    padding: 7px 1px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 430px) {
+  .community .filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .community .facets select {
+    font-size: 13px;
+    padding-left: 5px;
+  }
+}

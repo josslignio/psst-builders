@@ -1,0 +1,27 @@
+{
+  "name": "psst-builders-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json && npm test && npm run build",
+    "test": "node --test",
+    "build": "node board/build.mts",
+    "board:github": "node board/build.mts --github"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "6.0.1",
+    "@types/node": "24.10.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "lucide-react": "1.63.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}
